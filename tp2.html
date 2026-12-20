@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> les fonctions</h1>
+    <script>
+        function add(a,b){
+            return a+b;
+        }
+        function estPair(c){
+            if(c%2==0) return true;
+            else return false;
+        }
+       console.log(add(3,5),estPair(8));
+       const aj =function(a,b){
+        return a+b;
+       }
+       const pair= function(c){
+        if(c%2==0)
+            return true;
+        else return false;
+       }
+       console.log(pair(9));
+       console.log(aj(4,0));
+       var mult= function (a,b){
+        return a*b;
+       }
+       var max= function(a,b){
+        if(a>b) return a;
+        else return b;
+       }
+       console.log(mult(4,8),max(23,89));
+       var mult =(a,b)=> a*b;
+       var max= (c,d)=>{if(c>d) return c;
+        else return d;}
+        console.log(mult(2,85),max(1000,3678));
+    var carr=(a)=> a*a;
+    var estMajeur=(age)=>{if(age>18) return true ;else return false}
+    var Pr=(prixHT) =>prixHT*(1+0.2);
+    console.log(estMajeur(12),Pr(350));
+    const notes=[12,8,15,6,18,10,14];
+    const calculeMoy= function(notes){ som=0;
+        for(i=0;i<notes.length;i++)
+        som+=notes[i];
+    return moyenne=som/notes.length;
+    }
+    console.log(calculeMoy(notes));
+    var estAdmis=(note)=>note>=10;
+    console.log(estAdmis(12));
+const recupere=notes.filter(note =>note>=10);
+console.log(recupere);
+const nouvellesNotes=notes.map(note =>
+{
+    return Math.min(note+1,20);
+});
+console.log(nouvellesNotes);
+notes.forEach(note =>console.log(note));
+function calculer(a,b,operation){
+    return operation(a,b);
+}
+const resultat=calculer(10,5,function(a,b){
+     return a+b;
+});
+console.log(resultat);
+const resultat2=calculer(10,5,(a,b)=>a+b);
+console.log(resultat2);
+const resultat3=calculer(10,5,(a,b)=>a-b);
+console.log(resultat3);
+    </script>
+</body>
+</html>
