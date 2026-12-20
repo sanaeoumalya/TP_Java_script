@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const produits = [
+    { nom: "Clavier", prix: 250, stock: 10 },
+    { nom: "Souris", prix: 120, stock: 0 },
+    { nom: "Écran", prix: 1800, stock: 5 },
+    { nom: "Casque", prix: 350, stock: 8 },
+    { nom: "Webcam", prix: 450, stock: 0 }
+];
+
+function afficherProduit(produit) {
+    console.log(produit);
+}
+
+function afficherSiDisponible(produit) {
+    if (produit.stock > 0) {
+        console.log(produit);
+    }
+}
+
+function afficherAvecReduction(produit) {
+    let nouveauPrix = produit.prix * 0.9;
+    console.log(produit.nom + " : " + nouveauPrix + " DH");
+}
+
+function parcourirProduits(produits, callback) {
+    for (let i = 0; i < produits.length; i++) {
+        callback(produits[i]);
+    }
+}
+
+parcourirProduits(produits, afficherProduit);
+parcourirProduits(produits, afficherSiDisponible);
+parcourirProduits(produits, afficherAvecReduction);
+
+
+function filtrerProduits(produits, condition) {
+    let resultat = [];
+
+    for (let i = 0; i < produits.length; i++) {
+        if (condition(produits[i])) {
+            resultat.push(produits[i]);
+        }
+    }
+
+    return resultat;
+}
+
+let disponibles = filtrerProduits(
+    produits,
+    function(produit) {
+        return produit.stock > 0;
+    }
+);
+
+let moins500 = filtrerProduits(
+    produits,
+    function(produit) {
+        return produit.prix < 500;
+    }
+);
+
+let rupture = filtrerProduits(
+    produits,
+    function(produit) {
+        return produit.stock === 0;
+    }
+);
+
+console.log(disponibles);
+console.log(moins500);
+console.log(rupture);
+
+
+function transformerProduits(produits, callback) {
+    let resultat = [];
+
+    for (let i = 0; i < produits.length; i++) {
+        resultat.push(callback(produits[i]));
+    }
+
+    return resultat;
+}
+
+let noms = transformerProduits(
+    produits,
+    function(produit) {
+        return produit.nom;
+    }
+);
+
+let prixReduits = transformerProduits(
+    produits,
+    function(produit) {
+        return produit.prix * 0.8;
+    }
+);
+
+let valeursStock = transformerProduits(
+    produits,
+    function(produit) {
+        return produit.prix * produit.stock;
+    }
+);
+
+console.log(noms);
+console.log(prixReduits);
+console.log(valeursStock);
+
+
+function estDisponible(produit) {
+    return produit.stock > 0;
+}
+
+let resultat1 = filtrerProduits(produits, estDisponible);
+
+let resultat2 = filtrerProduits(
+    produits,
+    function(produit) {
+        return produit.stock > 0;
+    }
+);
+
+let resultat3 = filtrerProduits(
+    produits,
+    produit => produit.stock > 0
+);
+
+console.log(resultat1);
+console.log(resultat2);
+console.log(resultat3);
+
+
+produits.forEach(function(produit) {
+    console.log(produit);
+});
+
+let produitsDisponibles = produits.filter(
+    produit => produit.stock > 0
+);
+
+console.log(produitsDisponibles);
+
+let listeNoms = produits.map(
+    produit => produit.nom
+);
+
+console.log(listeNoms);
+
+let nomsDisponiblesMoins500 = produits
+    .filter(produit => produit.stock > 0 && produit.prix < 500)
+    .map(produit => produit.nom);
+
+console.log(nomsDisponiblesMoins500);
+
+
+function fraisCarte(montant) {
+    return montant * 0.02;
+}
+
+function fraisWallet(montant) {
+    return montant * 0.01;
+}
+
+function fraisLivraison(montant) {
+    return 20;
+}
+
+function effectuerPaiement(montant, calculerFrais, confirmer) {
+    if (montant <= 0) {
+        console.log("Erreur : montant invalide !");
+        return;
+    }
+
+    let frais = calculerFrais(montant);
+    let total = montant + frais;
+
+    console.log("Montant initial : " + montant + " DH");
+    console.log("Frais : " + frais + " DH");
+    console.log("Total à payer : " + total + " DH");
+
+    if (confirmer) {
+        confirmer(total);
+    }
+}
+
+effectuerPaiement(1000, fraisCarte);
+effectuerPaiement(1000, fraisWallet);
+effectuerPaiement(1000, fraisLivraison);
+
+
+function fraisVirement(montant) {
+    return 0;
+}
+
+effectuerPaiement(1000, fraisVirement);
+
+
+function confirmerEmail(total) {
+    console.log("Confirmation par Email : paiement de " + total + " DH effectué.");
+}
+
+function confirmerSMS(total) {
+    console.log("Confirmation par SMS : paiement de " + total + " DH effectué.");
+}
+effectuerPaiement(1000, fraisCarte, confirmerEmail);
+effectuerPaiement(500, fraisWallet, confirmerSMS);
+
+
+effectuerPaiement(
+    2000,
+    function(montant) {
+        return montant * 0.03;
+    },
+    total => {
+        console.log("Confirmation par fonction fléchée : " + total + " DH.");
+    }
+);
+
+    </script>
+</body>
+</html>
